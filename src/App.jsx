@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useRef, useState,useEffect } from 'react'
 import Homeparallax from './components/Homeparallax'
 import Satellite from './components/Satellite'
 import bglayer from './assets/images/space_1.svg'
@@ -17,7 +17,22 @@ const App = () => {
 
   })
   const contactref = useRef()
+  const [isDesktop, setIsDesktop] = useState(false)
 
+useEffect(() => {
+  const mediaQuery = window.matchMedia('(pointer: fine)')
+
+  const handleChange = () => {
+    setIsDesktop(mediaQuery.matches)
+  }
+
+  handleChange()
+  mediaQuery.addEventListener('change', handleChange)
+
+  return () => {
+    mediaQuery.removeEventListener('change', handleChange)
+  }
+}, [])
 
   return (
     <div className='grid justify-center items-center overflow-scroll cursor-auto'>
@@ -27,7 +42,7 @@ const App = () => {
         </motion.div> 
         :
         <ReactLenis root>
-          <Customcursor/>
+          {isDesktop && <Customcursor />}
           <Navbar contactref={contactref}/>
           <div className='relative w-full' style={{ backgroundImage: `url(${bglayer})`, backgroundSize: 'cover', backgroundRepeat: 'no-repeat', backgroundPosition: 'center', }}>
             <Homeparallax />

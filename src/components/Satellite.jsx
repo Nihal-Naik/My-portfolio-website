@@ -17,8 +17,8 @@ const Satellite = () => {
 
 
   return (
-    <div className='relative grid justify-center items-center  h-screen w-full'>
-      <Canvas camera={{ position: [0, 0, 25], fov: 47 }} style={{width:'100vw',height:'120vh',touchAction:'auto'}}
+    <div className='relative grid justify-center items-center mb-20 h-screen w-full'>
+      <Canvas camera={{ position: [0, 0, 25], fov: 60 }} style={{width:'100vw',height:'120vh',touchAction:'auto'}}
       className=' touch-pan-y z-3 absolute h-full w-full translate-y-[-8rem] md:translate-y-[-5rem]'
     >
         <ambientLight intensity={10} />
