@@ -5,7 +5,6 @@ import bglayer from './assets/images/space_1.svg'
 import { ReactLenis, useLenis } from 'lenis/react'
 import { motion } from 'motion/react'
 import Startup from './components/Startup'
-import Contact from './components/Contact'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Customcursor from './components/Customcursor'
@@ -43,11 +42,11 @@ useEffect(() => {
         :
         <ReactLenis root>
           {isDesktop && <Customcursor />}
-          <Navbar contactref={contactref}/>
           <div className='relative w-full' style={{ backgroundImage: `url(${bglayer})`, backgroundSize: 'cover', backgroundRepeat: 'no-repeat', backgroundPosition: 'center', }}>
+            <Navbar/>
             <Homeparallax />
             <Satellite />
-            <Contact contactref={contactref} />
+            {/* <Contact contactref={contactref} /> */}
             <Footer />
           </div>
         </ReactLenis>

@@ -29,7 +29,7 @@ const Variants = {
 
 const experienceData = [
   {
-    title: "Intern Web Developer at Genora Infotech. 07/2023-09/2023",
+    title: "Intern Web Developer @ Genora Infotech. 07/2023-09/2023",
     points: [
       "Developed an Optical Character Recognition (OCR) web application integrated with Firebase for database and storage functionalities.",
 
@@ -42,21 +42,17 @@ const experienceData = [
   },
 
   {
-    title: "Apprentice at Goa Electricity Department. 09/2025-09/2026",
+    title: "Apprentice @ Goa Electricity Department. 2025-2026",
     points: [
-      "Redesigned and developed the existing Goa Electricity Department online services website using HTML, CSS, and JavaScript, modernizing legacy layouts into a clean, responsive interface.",
+      "Redesigned and developed the existing Goa Electricity Department eservices website, modernizing legacy layouts into a clean, responsive interface.",
 
       "Implemented full responsive design using modern CSS techniques, ensuring seamless usability across devices and reducing mobile layout issues by ~90%.",
 
-      "Improved page usability and accessibility by restructuring forms and content hierarchy, resulting in a more intuitive experience for end users.",
+      "Implemented a self-declaration document upload feature for new electricity connections up to 5 kW",
 
-      "Optimized frontend performance and maintainability, leading to a 25–30% reduction in layout-related bugs and rework.",
+      "Developed dynamic electricity tariff category filtering based on connection type and consumer category ",
 
-      "Developed dynamic electricity tariff category filtering based on connection type and consumer category, along with a self-declaration document upload feature for new connections with loads up to 5 kW, as per GED guidelines.",
-
-      "Troubleshot SAP utility errors through the Error Log Clearance Protocol (ELCP) for new connections, disconnections, and meter replacement processes.",
-
-      "Investigated and resolved Report a Problem (RAP) cases raised by subdivision authorities, addressing meter mismatches, PIN-code discrepancies, incorrect consumer data, and other system issues.",
+      "Provided SAP application support by resolving system error logs and addressing RAPs (Report a Problem) reported by GED staff members."
     ],
   },
 ];
@@ -85,42 +81,14 @@ const Experience = () => {
       animate="visible"
       exit="exit"
       variants={containerVariants}
-      className="left-1/2 -translate-x-1/2 absolute top-15 md:top-0 flex sm:p-10 box-border z-40 justify-center items-center w-[100vw] h-full"
+      className="left-1/2 -translate-x-1/2 absolute -top-8 md:top-0 flex sm:p-10 box-border z-40 justify-center items-center w-[100vw] h-full "
     >
       <motion.div
         variants={containerVariants}
         className="bg-[rgba(0,0,0,0.6)] w-full max-w-6xl p-[6%] md:p-[5%] rounded-lg"
       >
-        {/* ================= DESKTOP ================= */}
 
-        <div className="hidden md:block">
-          {experienceData.map((experience, index) => (
-            <div key={index} className={index !== 0 ? "mt-8" : ""}>
-              <motion.h1
-                variants={Variants}
-                className="text-white text-2xl md:text-4xl font-space"
-              >
-                {experience.title}
-              </motion.h1>
-
-              <motion.ul className="text-white text-xs md:text-lg font-space list-disc pl-5">
-                {experience.points.map((point, pointIndex) => (
-                  <motion.li
-                    key={pointIndex}
-                    variants={Variants}
-                    className="mb-2"
-                  >
-                    {point}
-                  </motion.li>
-                ))}
-              </motion.ul>
-            </div>
-          ))}
-        </div>
-
-        {/* ================= MOBILE ================= */}
-
-        <div className="md:hidden relative overflow-hidden">
+        <div className=" relative overflow-scroll">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={currentExperience}
@@ -142,11 +110,11 @@ const Experience = () => {
                 ease: "easeInOut",
               }}
             >
-              <h1 className="text-white text-xl font-space mb-5 leading-relaxed">
+              <h1 className="text-white text-lg md:text-3xl font-space mb-5 leading-relaxed">
                 {experienceData[currentExperience].title}
               </h1>
 
-              <ul className="text-white text-sm font-space list-disc pl-5 space-y-3">
+              <ul className="text-white text-sm md:text-xl font-space list-disc pl-5 space-y-3 overflow-visible">
                 {experienceData[currentExperience].points.map(
                   (point, index) => (
                     <li key={index}>{point}</li>
@@ -156,7 +124,7 @@ const Experience = () => {
             </motion.div>
           </AnimatePresence>
 
-          {/* Mobile Slider */}
+          
 
           <div className="flex justify-center items-center gap-6 mt-8">
             <motion.button
@@ -199,13 +167,13 @@ const Experience = () => {
           </div>
         </div>
 
-        {/* ================= GO BACK ================= */}
+       
 
         <motion.p
           onClick={() => dispatch(flipexp())}
           whileHover={{ scale: 1.2 }}
           whileTap={{ rotate: 180 }}
-          className="text-white text-center cursor-pointer text-2xl sm:text-4xl mt-8 mb-4 font-space"
+          className="text-white text-center cursor-pointer text-2xl sm:text-4xl mt-2 mb-4 font-space"
         >
           Go Back
         </motion.p>

@@ -45,7 +45,7 @@ const CustomCursor = () => {
         ref={cursorRef}
         className="
           w-5 h-5 rounded-full
-          border-2 border-white
+          border-2 border-orange-100
           transition-transform duration-150
         "
       />

@@ -61,7 +61,7 @@ const Skills = () => {
           exit="exit"
           className=" left-1/2 -translate-x-1/2 absolute top-15 md:top-0 flex sm:p-5  z-40 justify-center items-center w-full"
         >
-          <div className="bg-[rgba(0,0,0,0.6)] grid justify-center items-center w-full p-2 rounded-2xl ">
+          <div className="bg-[rgba(0,0,0,0.6)] grid justify-center items-center w-full p-2  ">
             <motion.div
               className="grid w-full h-auto grid-cols-3 md:grid-cols-4 p-5 sm:p-15 justify-center items-center"
               variants={containerVariants}
