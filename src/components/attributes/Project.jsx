@@ -1,10 +1,7 @@
 import { motion } from "motion/react";
-import { CgMediaLive } from "react-icons/cg";
-import { FaGithub } from "react-icons/fa";
 import { useDispatch } from "react-redux";
 import { flipproject } from "../../features/detect/projectSlice";
 import ytcf from "../../assets/images/ytcf-logo.svg";
-import mjta from "../../assets/images/mjta.svg";
 import mtlt from "../../assets/images/mtlt.svg";
 import mrca from "../../assets/images/mrca.svg";
 

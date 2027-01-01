@@ -11,9 +11,8 @@ import { TbBrandThreejs } from 'react-icons/tb';
 import { SiTypescript } from "react-icons/si";
 import { motion } from 'framer-motion';
 import { flipskill } from '../../features/detect/skillSlice';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
-// Motion-wrapped icons
 const MotionFaHtml5 = motion(FaHtml5);
 const MotionFaCss3Alt = motion(FaCss3Alt);
 const MotionFaJs = motion(FaJs);

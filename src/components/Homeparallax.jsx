@@ -1,4 +1,3 @@
-import forelayer from '../assets/images/astronaut.svg'
 import { useParallax } from 'react-scroll-parallax';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { TiArrowDown } from "react-icons/ti";
@@ -14,19 +13,20 @@ const Homeparallax = () => {
 
     return (
         <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeIn' }}
+            
             className='grid justify-center items-center'
         >
             <motion.div className="relative w-[100vw] h-[60vh] sm:h-[40vh] md:h-[100vh] flex justify-center items-center">
 
                 <motion.img
-                    ref={fore.ref}
-                    className="absolute top-0 sm:top-[-25%] scale-120 sm:scale-90 sm:translate-x-[-10rem] w-[80%] h-full z-2"
-                    src={forelayer}
-                    alt=""
-                />
+    ref={fore.ref}
+    src="/astronaut.svg"
+    alt=""
+    fetchPriority="high"
+    loading="eager"
+    decoding="async"
+    className="absolute top-0 sm:top-[-25%] scale-120 sm:scale-90 sm:translate-x-[-10rem] w-[80%] h-full z-2"
+/>
 
                 <div
                     ref={text.ref}

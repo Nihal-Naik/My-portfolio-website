@@ -12,7 +12,7 @@ const Footer = () => {
                 <div className="w-full md:w-[60%] relative h-[280px] md:h-auto">
 
                     <div className="absolute top-0 md:-left-8 md:-top-41 lg:left-7 lg:-top-47 xl:-top-47 xl:left-27 2xl:-top-47 2xl:left-70 z-20">
-                        <img src="/astronaut.png" alt="" className="w-50 md:w-40 lg:w-50" />
+                        <img src="/astronaut.webp" alt="" className="w-50 md:w-40 lg:w-50" />
                     </div>
 
                     <div className="absolute left-[15%] top-23 sm:-translate-x-8 md:-translate-x-8 lg:translate-x-5 xl:translate-x-20 2xl:translate-x-50  md:-top-17 font-space font-extrabold text-6xl sm:text-7xl lg:text-8xl text-white">

@@ -6,7 +6,6 @@ import { useSelector } from 'react-redux'
 import Experience from './attributes/Experience'
 import Education from './attributes/Education'
 import Project from './attributes/Project'
-import { style } from 'motion/react-client'
 
 
 const Satellite = () => {

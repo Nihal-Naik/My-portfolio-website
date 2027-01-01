@@ -4,7 +4,7 @@ import { MdRocket } from "react-icons/md";
 
 const Startup = ({ setLoading }) => {
   return (
-    <div className="overflow-hidden">
+    <div className="w-full h-full overflow-hidden">
 
       <CountUp
         start={0}
@@ -137,7 +137,7 @@ const Startup = ({ setLoading }) => {
             </div>
 
             <p
-              className="text-white text-3xl sm:text-6xl"
+              className="text-white font-space text-3xl sm:text-6xl"
               ref={countUpRef}
             />
 

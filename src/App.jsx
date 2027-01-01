@@ -1,57 +1,82 @@
-import React, { useRef, useState,useEffect } from 'react'
-import Homeparallax from './components/Homeparallax'
-import Satellite from './components/Satellite'
-import bglayer from './assets/images/space_1.svg'
-import { ReactLenis, useLenis } from 'lenis/react'
-import { motion } from 'motion/react'
-import Startup from './components/Startup'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import Customcursor from './components/Customcursor'
+import { useState, useEffect, lazy, Suspense } from 'react'
+import { ReactLenis } from 'lenis/react'
+import { AnimatePresence, motion } from 'motion/react'
 
+import Homeparallax from './components/Homeparallax'
+import Navbar from './components/Navbar'
+import Startup from './components/Startup'
+import bglayer from './assets/images/space_1.svg'
+
+const Satellite = lazy(() => import('./components/Satellite'))
+const Footer = lazy(() => import('./components/Footer'))
+const Customcursor = lazy(() => import('./components/Customcursor'))
 
 const App = () => {
   const [loading, setLoading] = useState(true)
-  const lenis = useLenis(({ scroll }) => {
-
-  })
-  const contactref = useRef()
   const [isDesktop, setIsDesktop] = useState(false)
 
-useEffect(() => {
-  const mediaQuery = window.matchMedia('(pointer: fine)')
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(pointer: fine)')
 
-  const handleChange = () => {
-    setIsDesktop(mediaQuery.matches)
-  }
+    const handleChange = () => {
+      setIsDesktop(mediaQuery.matches)
+    }
 
-  handleChange()
-  mediaQuery.addEventListener('change', handleChange)
+    handleChange()
+    mediaQuery.addEventListener('change', handleChange)
 
-  return () => {
-    mediaQuery.removeEventListener('change', handleChange)
-  }
-}, [])
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange)
+    }
+  }, [])
 
   return (
-    <div className='grid justify-center items-center overflow-scroll cursor-auto'>
-      {loading ? 
-        <motion.div exit={{opacity:0,scale:0}} className='bg-black w-[100vw] h-[100vh] cursor-none'>
-          <Startup setLoading={setLoading} />
-        </motion.div> 
-        :
-        <ReactLenis root>
-          {isDesktop && <Customcursor />}
-          <div className='relative w-full' style={{ backgroundImage: `url(${bglayer})`, backgroundSize: 'cover', backgroundRepeat: 'no-repeat', backgroundPosition: 'center', }}>
-            <Navbar/>
-            <Homeparallax />
+    <ReactLenis root>
+      <div className="relative min-h-screen w-full overflow-x-hidden">
+
+        
+        {isDesktop && (
+          <Suspense fallback={null}>
+            <Customcursor />
+          </Suspense>
+        )}
+
+        <div
+          className="relative w-full"
+          style={{
+            backgroundImage: `url(${bglayer})`,
+            backgroundSize: 'cover',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center',
+          }}
+        >
+          <Navbar />
+
+          <Homeparallax />
+
+          <Suspense fallback={null}>
             <Satellite />
-            {/* <Contact contactref={contactref} /> */}
             <Footer />
-          </div>
-        </ReactLenis>
-      }
-    </div>
+          </Suspense>
+        </div>
+
+        
+        <AnimatePresence>
+          {loading && (
+            <motion.div
+              key="startup"
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="fixed inset-0 z-[9999] bg-black"
+            >
+              <Startup setLoading={setLoading} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+      </div>
+    </ReactLenis>
   )
 }
 
