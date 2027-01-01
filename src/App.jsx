@@ -6,10 +6,10 @@ import Homeparallax from './components/Homeparallax'
 import Navbar from './components/Navbar'
 import Startup from './components/Startup'
 import bglayer from './assets/images/space_1.svg'
-
-const Satellite = lazy(() => import('./components/Satellite'))
+import Satellite from './components/Satellite'
+import Customcursor from './components/Customcursor'
 const Footer = lazy(() => import('./components/Footer'))
-const Customcursor = lazy(() => import('./components/Customcursor'))
+
 
 const App = () => {
   const [loading, setLoading] = useState(true)
@@ -32,13 +32,19 @@ const App = () => {
 
   return (
     <ReactLenis root>
-      <div className="relative min-h-screen w-full overflow-x-hidden">
+      <link
+      rel="preload"
+      as="image"
+      href={bglayer}
+      fetchPriority="high"
+    />
+      <div className="relative min-h-screen w-full overflow-x-hidden ">
 
         
         {isDesktop && (
-          <Suspense fallback={null}>
+          
             <Customcursor />
-          </Suspense>
+          
         )}
 
         <div
@@ -48,16 +54,17 @@ const App = () => {
             backgroundSize: 'cover',
             backgroundRepeat: 'no-repeat',
             backgroundPosition: 'center',
+            
           }}
         >
           <Navbar />
-
           <Homeparallax />
-
-          <Suspense fallback={null}>
-            <Satellite />
+          <Satellite />
+          <Suspense fallback={<div/>}>
             <Footer />
+
           </Suspense>
+          
         </div>
 
         
@@ -76,7 +83,7 @@ const App = () => {
         </AnimatePresence>
 
       </div>
-    </ReactLenis>
+   </ReactLenis>
   )
 }
 

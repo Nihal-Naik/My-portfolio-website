@@ -6,3 +6,7 @@
   --font-space:'Space Mono';
   --font-grotesk:'Space Grotesk';
 }
+
+html{
+  scroll-behavior: smooth;
+}

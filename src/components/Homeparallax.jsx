@@ -22,9 +22,7 @@ const Homeparallax = () => {
     ref={fore.ref}
     src="/astronaut.svg"
     alt=""
-    fetchPriority="high"
-    loading="eager"
-    decoding="async"
+    fetchPriority='high'
     className="absolute top-0 sm:top-[-25%] scale-120 sm:scale-90 sm:translate-x-[-10rem] w-[80%] h-full z-2"
 />
 

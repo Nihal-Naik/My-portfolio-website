@@ -53,45 +53,7 @@ const Startup = ({ setLoading }) => {
 
               </div>
 
-              <motion.div
-                initial={{
-                  scaleY: 0,
-                  opacity: 0,
-                }}
-                animate={{
-                  scaleY: [0, 0.18,0.4, 1],
-                  opacity: [0, 0.9, 0.7],
-                }}
-                transition={{
-                  delay: 2.8,
-                  duration: 1.2,
-                  times: [0, 0.25, 1],
-                  ease: "easeIn",
-                }}
-                style={{
-                  transformOrigin: "bottom",
-                  clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-                  background: `
-                    linear-gradient(
-                      to top,
-                      rgba(210,210,210,0.15),
-                      rgba(230,230,230,0.55),
-                      rgba(255,255,255,0.9)
-                    )
-                  `,
-                  marginLeft: "-90px",
-                }}
-                className="
-                  absolute
-                  bottom-[-10px]
-                  left-1/2
-                  w-[180px]
-                  h-[600px]
-                  blur-md
-                  z-0
-                  pointer-events-none
-                "
-              />
+              
 
               <motion.p
                 initial={{
