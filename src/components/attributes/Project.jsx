@@ -3,7 +3,8 @@ import { useDispatch } from "react-redux";
 import { flipproject } from "../../features/detect/projectSlice";
 import ytcf from "../../assets/images/ytcf-logo.svg";
 import mtlt from "../../assets/images/mtlt.svg";
-import mrca from "../../assets/images/mrca.svg";
+import mrca  from "../../assets/images/mrca.svg";
+
 
 const containerVariants = {
   hidden: { opacity: 0, x: 100 },

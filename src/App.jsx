@@ -6,7 +6,7 @@ import Homeparallax from './components/Homeparallax'
 import Navbar from './components/Navbar'
 import Startup from './components/Startup'
 import Satellite from './components/Satellite'
-import bglayer from './assets/images/space_1.svg'
+import bglayer from './assets/images/space_1.webp'
 
 const Footer = lazy(() => import('./components/Footer'))
 // Touch devices never download the cursor code
@@ -65,7 +65,6 @@ const StartupOverlay = () => {
 
 const App = () => (
   <ReactLenis root>
-    <link rel="preload" as="image" href={bglayer} fetchPriority="high" />
 
     <div className="relative min-h-screen w-full overflow-x-hidden">
       <CursorLayer />
@@ -73,7 +72,10 @@ const App = () => (
       <div className="relative w-full" style={backgroundStyle}>
         <Navbar />
         <Homeparallax />
-        <Satellite />
+        <Suspense fallback={null}>
+          <Satellite />
+
+        </Suspense>
         <Suspense fallback={null}>
           <Footer />
         </Suspense>
