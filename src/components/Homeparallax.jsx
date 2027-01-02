@@ -15,17 +15,17 @@ const Homeparallax = () => {
       <motion.div className="relative w-[100vw] h-[60vh] sm:h-[40vh] md:h-[100vh] flex justify-center items-center">
         <motion.img
           ref={fore.ref}
-          src="/astronaut.svg"
+          src="/astronaut.webp"
           alt=""
           fetchPriority="high"
-          className="absolute top-0 sm:top-[-25%] scale-120 sm:scale-90 sm:translate-x-[-10rem] w-[80%] h-full z-2"
+          className="absolute top-0 sm:top-[-25%] scale-120 sm:scale-90 sm:translate-x-[-10rem] w-auto h-full object-contain z-2"
         />
 
         <div
           ref={text.ref}
           className="absolute translate-y-2/3 md:-translate-y-5 z-1 text-orange-100 text-center"
         >
-          <h1 className="text-6xl md:text-[25vh] font-grotesk font-extrabold">
+          <h1 className="text-[clamp(2.5rem,18vw,16rem)] font-grotesk font-extrabold whitespace-nowrap">
             NIHAL NAIK
           </h1>
 
