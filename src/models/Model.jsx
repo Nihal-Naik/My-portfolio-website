@@ -34,7 +34,7 @@ export function Model(props) {
   })
   const {viewport}=useThree((state)=>state.viewport)
 
-  const { nodes, materials } = useGLTF('/scene.gltf')
+  const { nodes, materials } = useGLTF('/satellite.glb')
   const Satelliteresponsive=Math.min(Math.max( window.innerWidth/1300,0.5),1.1)
 
   return (
@@ -91,4 +91,4 @@ export function Model(props) {
   )
 }
 
-useGLTF.preload('/scene.gltf')
+useGLTF.preload('/satellite.glb')

@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState, useCallback } from 'react'
 import { useSelector } from 'react-redux'
+import Loader from './Loader'
 
 const Scene = lazy(() => import('./Scene'))
 const Skills = lazy(() => import('./attributes/Skills'))
@@ -13,10 +14,14 @@ const Satellite = () => {
   const toggleed = useSelector((state) => state.education.value)
   const togglepro = useSelector((state) => state.project.value)
 
+  const [ready, setReady] = useState(false)
+  const handleReady = useCallback(() => setReady(true), [])
+
   return (
     <div className='relative grid justify-center items-center mb:60 md:mb-70 h-screen w-full'>
+      {!ready && <Loader />}
       <Suspense fallback={null}>
-        <Scene />
+        <Scene onReady={handleReady} />
       </Suspense>
       <Suspense fallback={null}>
         {toggleskill && <Skills />}

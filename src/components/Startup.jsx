@@ -1,11 +1,10 @@
-import CountUp from 'react-countup';
-import { motion } from 'framer-motion';
+import CountUp from "react-countup";
+import { motion } from "framer-motion";
 import { MdRocket } from "react-icons/md";
 
 const Startup = ({ setLoading }) => {
   return (
     <div className="w-full h-full overflow-hidden">
-
       <CountUp
         start={0}
         end={100}
@@ -15,14 +14,9 @@ const Startup = ({ setLoading }) => {
         onEnd={() => setLoading(false)}
       >
         {({ countUpRef }) => (
-
           <div className="h-screen flex flex-col gap-5 justify-center items-center font-space">
-
-          
             <div className="relative flex justify-center items-center">
-
               <div className="absolute top-[75%] left-1/2 -translate-x-1/2 z-0 pointer-events-none">
-
                 {[-1, 0, 1].map((item) => (
                   <motion.div
                     key={item}
@@ -50,10 +44,31 @@ const Startup = ({ setLoading }) => {
                     }}
                   />
                 ))}
-
               </div>
 
-              
+              <motion.div
+                initial={{
+                  scaleY: 0,
+                  opacity: 0,
+                }}
+                animate={{
+                  scaleY: [0, 0.12, 0.34, 1],
+                  opacity: [0, 0.9, 0.65],
+                }}
+                transition={{
+                  delay: 2.8,
+                  duration: 1.2,
+                  times: [0, 0.25, 1],
+                  ease: "easeIn",
+                }}
+                style={{
+                  transformOrigin: "bottom",
+                  clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                  background:
+                    "linear-gradient(to top, rgba(210,210,210,0.15), rgba(230,230,230,0.55), rgba(255,255,255,0.85))",
+                }}
+                className="absolute bottom-[-15px] left-1/2 -translate-x-1/2 w-[180px] h-[600px] blur-md z-0 pointer-events-none"
+              />
 
               <motion.p
                 initial={{
@@ -78,16 +93,7 @@ const Startup = ({ setLoading }) => {
                   },
                   y: {
                     duration: 4,
-                    times: [
-                      0,
-                      0.2,
-                      0.4,
-                      0.5,
-                      0.6,
-                      0.7,
-                      0.85,
-                      1,
-                    ],
+                    times: [0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.85, 1],
                     ease: "easeIn",
                   },
                 }}
@@ -95,19 +101,15 @@ const Startup = ({ setLoading }) => {
               >
                 <MdRocket />
               </motion.p>
-
             </div>
 
             <p
               className="text-white font-space text-3xl sm:text-6xl"
               ref={countUpRef}
             />
-
           </div>
-
         )}
       </CountUp>
-
     </div>
   );
 };

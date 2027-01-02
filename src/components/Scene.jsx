@@ -1,8 +1,15 @@
 import { Canvas } from '@react-three/fiber'
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Model } from '../models/Model'
 
-const Scene = () => (
+function Ready({ onReady }) {
+  useEffect(() => {
+    onReady()
+  }, [onReady])
+  return null
+}
+
+const Scene = ({ onReady }) => (
   <Canvas
     camera={{ position: [0, 0, 25], fov: 60 }}
     style={{ width: '100vw', height: '120vh' }}
@@ -12,6 +19,7 @@ const Scene = () => (
     <directionalLight color='blue' position={[0, 5, 5]} intensity={10} />
     <Suspense fallback={null}>
       <Model />
+      <Ready onReady={onReady} />
     </Suspense>
   </Canvas>
 )

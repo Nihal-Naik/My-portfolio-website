@@ -8,11 +8,12 @@ import Startup from './components/Startup'
 import Satellite from './components/Satellite'
 import bglayer from './assets/images/space_1.webp'
 
-const Footer = lazy(() => import('./components/Footer'))
-// Touch devices never download the cursor code
+
+import Footer from './components/Footer'
+
 const Customcursor = lazy(() => import('./components/Customcursor'))
 
-// Created once, not on every render
+
 const backgroundStyle = {
   backgroundImage: `url(${bglayer})`,
   backgroundSize: 'cover',
@@ -29,7 +30,7 @@ const subscribe = (onChange) => {
 
 const getSnapshot = () => finePointer.matches
 
-// State lives here, so a pointer change re-renders only the cursor
+
 const CursorLayer = () => {
   const isDesktop = useSyncExternalStore(subscribe, getSnapshot)
 
@@ -42,7 +43,7 @@ const CursorLayer = () => {
   )
 }
 
-// State lives here, so finishing the intro doesn't re-render the whole page
+
 const StartupOverlay = () => {
   const [loading, setLoading] = useState(true)
 
@@ -72,13 +73,12 @@ const App = () => (
       <div className="relative w-full" style={backgroundStyle}>
         <Navbar />
         <Homeparallax />
-        <Suspense fallback={null}>
+        <Suspense fallback={<div/>}>
           <Satellite />
 
         </Suspense>
-        <Suspense fallback={null}>
           <Footer />
-        </Suspense>
+        
       </div>
 
       <StartupOverlay />

@@ -88,7 +88,7 @@ const Experience = () => {
         className="bg-[rgba(0,0,0,0.6)] w-full max-w-6xl p-[6%] md:p-[5%] rounded-lg"
       >
 
-        <div className=" relative overflow-scroll">
+        <div className=" relative">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={currentExperience}
@@ -114,7 +114,7 @@ const Experience = () => {
                 {experienceData[currentExperience].title}
               </h1>
 
-              <ul className="text-white text-sm md:text-xl font-space list-disc pl-5 space-y-3 overflow-visible">
+              <ul className="text-white text-sm md:text-xl font-space list-disc pl-5 space-y-3 ">
                 {experienceData[currentExperience].points.map(
                   (point, index) => (
                     <li key={index}>{point}</li>
