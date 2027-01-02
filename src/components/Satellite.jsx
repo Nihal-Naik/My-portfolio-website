@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useCallback } from 'react'
+import { lazy, Suspense, useState, useCallback, useEffect, useRef } from 'react'
 import { useSelector } from 'react-redux'
 import Loader from './Loader'
 
@@ -16,13 +16,31 @@ const Satellite = () => {
 
   const [ready, setReady] = useState(false)
   const handleReady = useCallback(() => setReady(true), [])
+  const ref = useRef(null)
+  const [inView, setInView] = useState(false)
+  const [everSeen, setEverSeen] = useState(false)
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting)
+        if (entry.isIntersecting) setEverSeen(true)
+      },
+      { rootMargin: '600px' }
+    )
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
 
   return (
-    <div className='relative grid justify-center items-center mb:60 md:mb-70 h-screen w-full'>
+    <div ref={ref} className='relative grid justify-center items-center mb:60 md:mb-70 h-screen w-full'>
       {!ready && <Loader />}
-      <Suspense fallback={null}>
-        <Scene onReady={handleReady} />
-      </Suspense>
+      {everSeen && (
+        <Suspense fallback={null}>
+          <Scene onReady={handleReady} active={inView} />
+        </Suspense>
+
+      )}
       <Suspense fallback={null}>
         {toggleskill && <Skills />}
         {toggleexp && <Experience />}
