@@ -1,9 +1,9 @@
 import { motion } from "motion/react";
 import { useDispatch } from "react-redux";
 import { flipproject } from "../../features/detect/projectSlice";
-import ytcf from "../../assets/images/ytcf-logo.svg";
-import mtlt from "../../assets/images/mtlt.svg";
-import mrca  from "../../assets/images/mrca.svg";
+import ytcf from "../../assets/images/ytcf-logo.webp";
+import mtlt from "../../assets/images/mtlt.webp";
+import mrca  from "../../assets/images/mrca.webp";
 
 
 const containerVariants = {
@@ -58,7 +58,7 @@ const Project = () => {
           >
             <div>
               <p>Youtube Comment Filterer</p>
-              <img src={ytcf} alt="" className="h-40 " />
+              <img src={ytcf} alt="" className="h-40 " decoding="async" />
             </div>
             <div className="grid gap-1 md:gap-2">
               <a
@@ -84,7 +84,7 @@ const Project = () => {
           >
             <div>
               <p>ToDo List</p>
-              <img src={mtlt} alt="" className="h-40 " />
+              <img src={mtlt} alt="" className="h-40 " decoding="async" />
             </div>
             <div className="grid gap-1 md:gap-2">
               <a
@@ -105,7 +105,7 @@ const Project = () => {
           >
             <div>
               <p>Real Time Chat App</p>
-              <img src={mrca} alt="" className="h-40 " />
+              <img src={mrca} alt="" className="h-40 " decoding="async" />
             </div>
             <div className="grid gap-1 md:gap-2">
               <a
